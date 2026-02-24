@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder - AI Resume Builder</title>
+  <link rel="stylesheet" href="css/kodnest-design-system.css">
+  <style>
+    /* Builder Page Styles */
+    .builder-body {
+      background: var(--kn-gray-100);
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    .builder-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--kn-white);
+      border-bottom: 1px solid var(--kn-gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--kn-space-6);
+      z-index: 100;
+    }
+
+    .builder-nav-logo {
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+      text-decoration: none;
+    }
+
+    .builder-nav-links {
+      display: flex;
+      gap: var(--kn-space-1);
+    }
+
+    .builder-nav-link {
+      padding: var(--kn-space-2) var(--kn-space-4);
+      font-size: var(--kn-text-sm);
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-600);
+      text-decoration: none;
+      border-radius: var(--kn-radius-md);
+      transition: all var(--kn-transition-fast);
+    }
+
+    .builder-nav-link:hover,
+    .builder-nav-link.active {
+      color: var(--kn-black);
+      background: var(--kn-gray-100);
+    }
+
+    .builder-nav-actions {
+      display: flex;
+      gap: var(--kn-space-3);
+    }
+
+    /* Main Layout */
+    .builder-main {
+      padding-top: 60px;
+      display: flex;
+      height: calc(100vh - 60px);
+    }
+
+    /* Left Panel - Form */
+    .builder-form-panel {
+      flex: 0 0 45%;
+      overflow-y: auto;
+      padding: var(--kn-space-6);
+      background: var(--kn-gray-100);
+    }
+
+    .builder-section {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-lg);
+      margin-bottom: var(--kn-space-4);
+      overflow: hidden;
+    }
+
+    .builder-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--kn-space-4) var(--kn-space-5);
+      background: var(--kn-white);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--kn-transition-fast);
+    }
+
+    .builder-section-header:hover {
+      background: var(--kn-gray-50);
+    }
+
+    .builder-section-header.expanded {
+      border-bottom-color: var(--kn-gray-200);
+    }
+
+    .builder-section-title {
+      font-size: var(--kn-text-base);
+      font-weight: var(--kn-font-semibold);
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-2);
+    }
+
+    .builder-section-icon {
+      width: 20px;
+      height: 20px;
+      transition: transform var(--kn-transition-fast);
+    }
+
+    .builder-section-header.expanded .builder-section-icon {
+      transform: rotate(180deg);
+    }
+
+    .builder-section-content {
+      padding: var(--kn-space-5);
+      display: none;
+    }
+
+    .builder-section-content.expanded {
+      display: block;
+    }
+
+    /* Form Grid */
+    .builder-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--kn-space-4);
+    }
+
+    .builder-form-grid .kn-form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    /* Entry Cards */
+    .builder-entry {
+      background: var(--kn-gray-50);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-md);
+      padding: var(--kn-space-4);
+      margin-bottom: var(--kn-space-3);
+    }
+
+    .builder-entry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--kn-space-3);
+    }
+
+    .builder-entry-title {
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-700);
+    }
+
+    .builder-entry-delete {
+      padding: var(--kn-space-1);
+      background: transparent;
+      border: none;
+      color: var(--kn-gray-400);
+      cursor: pointer;
+      border-radius: var(--kn-radius-sm);
+      transition: all var(--kn-transition-fast);
+    }
+
+    .builder-entry-delete:hover {
+      color: var(--kn-error);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Bullet Points */
+    .builder-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--kn-space-2);
+      margin-bottom: var(--kn-space-2);
+    }
+
+    .builder-bullet::before {
+      content: "•";
+      color: var(--kn-gray-400);
+      margin-top: 8px;
+    }
+
+    .builder-bullet-input-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .builder-bullet-guidance {
+      font-size: var(--kn-text-xs);
+      color: var(--kn-warning);
+      margin-top: var(--kn-space-1);
+    }
+
+    /* Skills */
+    .builder-skills-tabs {
+      display: flex;
+      gap: var(--kn-space-2);
+      margin-bottom: var(--kn-space-4);
+      border-bottom: 1px solid var(--kn-gray-200);
+    }
+
+    .builder-skills-tab {
+      padding: var(--kn-space-2) var(--kn-space-4);
+      font-size: var(--kn-text-sm);
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-600);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--kn-transition-fast);
+    }
+
+    .builder-skills-tab:hover {
+      color: var(--kn-gray-900);
+    }
+
+    .builder-skills-tab.active {
+      color: var(--kn-black);
+      border-bottom-color: var(--kn-black);
+    }
+
+    .builder-skills-content {
+      display: none;
+    }
+
+    .builder-skills-content.active {
+      display: block;
+    }
+
+    .builder-skills-input-wrapper {
+      margin-bottom: var(--kn-space-3);
+    }
+
+    .builder-skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--kn-space-2);
+      min-height: 40px;
+      padding: var(--kn-space-2);
+      background: var(--kn-gray-50);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-md);
+    }
+
+    .builder-skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--kn-space-1);
+      padding: var(--kn-space-1) var(--kn-space-2);
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-300);
+      border-radius: var(--kn-radius-full);
+      font-size: var(--kn-text-sm);
+    }
+
+    .builder-skill-tag-remove {
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--kn-gray-400);
+      cursor: pointer;
+      border-radius: var(--kn-radius-full);
+    }
+
+    .builder-skill-tag-remove:hover {
+      color: var(--kn-error);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .builder-skills-count {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-500);
+      margin-top: var(--kn-space-2);
+    }
+
+    /* Right Panel - Preview */
+    .builder-preview-panel {
+      flex: 0 0 55%;
+      background: var(--kn-gray-200);
+      padding: var(--kn-space-6);
+      overflow-y: auto;
+    }
+
+    /* Template Picker */
+    .builder-template-picker {
+      display: flex;
+      gap: var(--kn-space-3);
+      margin-bottom: var(--kn-space-4);
+      padding-bottom: var(--kn-space-4);
+      border-bottom: 1px solid var(--kn-gray-300);
+    }
+
+    .builder-template-option {
+      width: 100px;
+      text-align: center;
+      cursor: pointer;
+      padding: var(--kn-space-2);
+      border: 2px solid transparent;
+      border-radius: var(--kn-radius-md);
+      transition: all var(--kn-transition-fast);
+    }
+
+    .builder-template-option:hover {
+      border-color: var(--kn-gray-300);
+    }
+
+    .builder-template-option.active {
+      border-color: var(--kn-accent-teal);
+    }
+
+    .builder-template-thumb {
+      width: 80px;
+      height: 100px;
+      margin: 0 auto var(--kn-space-2);
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-300);
+      border-radius: var(--kn-radius-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .builder-template-thumb.classic {
+      background: linear-gradient(to bottom, 
+        var(--kn-white) 0%, var(--kn-white) 15%,
+        var(--kn-gray-200) 15%, var(--kn-gray-200) 17%,
+        var(--kn-white) 17%, var(--kn-white) 40%,
+        var(--kn-gray-200) 40%, var(--kn-gray-200) 42%,
+        var(--kn-white) 42%, var(--kn-white) 100%
+      );
+    }
+
+    .builder-template-thumb.modern {
+      background: linear-gradient(to right,
+        var(--kn-gray-300) 0%, var(--kn-gray-300) 30%,
+        var(--kn-white) 30%, var(--kn-white) 100%
+      );
+    }
+
+    .builder-template-thumb.minimal {
+      background: var(--kn-white);
+      border: none;
+    }
+
+    .builder-template-name {
+      font-size: var(--kn-text-xs);
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-600);
+    }
+
+    .builder-template-option.active .builder-template-name {
+      color: var(--kn-black);
+    }
+
+    /* Color Picker */
+    .builder-color-picker {
+      display: flex;
+      gap: var(--kn-space-2);
+      margin-bottom: var(--kn-space-4);
+    }
+
+    .builder-color-option {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--kn-radius-full);
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: all var(--kn-transition-fast);
+    }
+
+    .builder-color-option:hover {
+      transform: scale(1.1);
+    }
+
+    .builder-color-option.active {
+      border-color: var(--kn-black);
+    }
+
+    /* ATS Score */
+    .builder-ats-panel {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-lg);
+      padding: var(--kn-space-4);
+      margin-bottom: var(--kn-space-4);
+    }
+
+    .builder-ats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--kn-space-4);
+    }
+
+    .builder-ats-title {
+      font-size: var(--kn-text-sm);
+      font-weight: var(--kn-font-semibold);
+      color: var(--kn-gray-700);
+    }
+
+    .builder-ats-score {
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-4);
+    }
+
+    .builder-ats-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--kn-radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-bold);
+      position: relative;
+    }
+
+    .builder-ats-circle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--kn-radius-full);
+      padding: 4px;
+      background: conic-gradient(var(--score-color) var(--score-deg), var(--kn-gray-200) var(--score-deg));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    .builder-ats-label {
+      font-size: var(--kn-text-xs);
+      font-weight: var(--kn-font-medium);
+    }
+
+    .builder-ats-suggestions {
+      border-top: 1px solid var(--kn-gray-200);
+      padding-top: var(--kn-space-3);
+    }
+
+    .builder-ats-suggestions-title {
+      font-size: var(--kn-text-xs);
+      font-weight: var(--kn-font-semibold);
+      color: var(--kn-gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--kn-space-2);
+    }
+
+    .builder-ats-suggestion {
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-2);
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-700);
+      padding: var(--kn-space-2) 0;
+    }
+
+    .builder-ats-suggestion::before {
+      content: "→";
+      color: var(--kn-accent-teal);
+    }
+
+    /* Resume Preview */
+    .builder-resume-container {
+      background: var(--kn-white);
+      box-shadow: var(--kn-shadow-xl);
+      margin: 0 auto;
+      max-width: 210mm;
+      min-height: 297mm;
+    }
+
+    /* Sample Data Button */
+    .builder-sample-btn {
+      width: 100%;
+      margin-bottom: var(--kn-space-4);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .builder-main {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .builder-form-panel,
+      .builder-preview-panel {
+        flex: 1 1 100%;
+      }
+
+      .builder-preview-panel {
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .builder-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .builder-nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="builder-body">
+  <!-- Navigation -->
+  <nav class="builder-nav">
+    <a href="index.html" class="builder-nav-logo">AI Resume Builder</a>
+    <div class="builder-nav-links">
+      <a href="builder.html" class="builder-nav-link active">Builder</a>
+      <a href="preview.html" class="builder-nav-link">Preview</a>
+      <a href="proof.html" class="builder-nav-link">Proof</a>
+    </div>
+    <div class="builder-nav-actions">
+      <button class="kn-btn kn-btn-secondary kn-btn-sm" onclick="ResumeBuilder.loadSampleData()">
+        Load Sample Data
+      </button>
+      <button class="kn-btn kn-btn-primary kn-btn-sm" onclick="window.location.href='preview.html'">
+        Preview
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="builder-main">
+    <!-- Left Panel - Form -->
+    <div class="builder-form-panel">
+      <!-- Personal Info Section -->
+      <div class="builder-section">
+        <div class="builder-section-header expanded" onclick="toggleSection(this)">
+          <span class="builder-section-title">Personal Information</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content expanded">
+          <div class="builder-form-grid">
+            <div class="kn-form-group">
+              <label class="kn-label">Full Name</label>
+              <input type="text" class="kn-input" data-resume-field="name" data-resume-section="personalInfo" placeholder="John Doe">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Email</label>
+              <input type="email" class="kn-input" data-resume-field="email" data-resume-section="personalInfo" placeholder="john@example.com">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Phone</label>
+              <input type="tel" class="kn-input" data-resume-field="phone" data-resume-section="personalInfo" placeholder="+1 (555) 123-4567">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Location</label>
+              <input type="text" class="kn-input" data-resume-field="location" data-resume-section="personalInfo" placeholder="San Francisco, CA">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">LinkedIn</label>
+              <input type="url" class="kn-input" data-resume-field="linkedin" data-resume-section="personalInfo" placeholder="linkedin.com/in/johndoe">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">GitHub</label>
+              <input type="url" class="kn-input" data-resume-field="github" data-resume-section="personalInfo" placeholder="github.com/johndoe">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Section -->
+      <div class="builder-section">
+        <div class="builder-section-header" onclick="toggleSection(this)">
+          <span class="builder-section-title">Professional Summary</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content">
+          <div class="kn-form-group full-width">
+            <label class="kn-label">Summary <span id="summaryCount" class="kn-text-muted kn-text-sm"></span></label>
+            <textarea class="kn-textarea" data-resume-field="summary" data-resume-section="summary" rows="4" placeholder="Brief overview of your professional background and key strengths..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Section -->
+      <div class="builder-section">
+        <div class="builder-section-header" onclick="toggleSection(this)">
+          <span class="builder-section-title">Experience</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content" id="experienceContainer">
+          <!-- Experience entries rendered here -->
+        </div>
+        <div style="padding: 0 var(--kn-space-5) var(--kn-space-4);">
+          <button class="kn-btn kn-btn-secondary kn-btn-sm" onclick="addExperience()">
+            + Add Experience
+          </button>
+        </div>
+      </div>
+
+      <!-- Education Section -->
+      <div class="builder-section">
+        <div class="builder-section-header" onclick="toggleSection(this)">
+          <span class="builder-section-title">Education</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content" id="educationContainer">
+          <!-- Education entries rendered here -->
+        </div>
+        <div style="padding: 0 var(--kn-space-5) var(--kn-space-4);">
+          <button class="kn-btn kn-btn-secondary kn-btn-sm" onclick="addEducation()">
+            + Add Education
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Section -->
+      <div class="builder-section">
+        <div class="builder-section-header" onclick="toggleSection(this)">
+          <span class="builder-section-title">Projects</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content" id="projectsContainer">
+          <!-- Project entries rendered here -->
+        </div>
+        <div style="padding: 0 var(--kn-space-5) var(--kn-space-4);">
+          <button class="kn-btn kn-btn-secondary kn-btn-sm" onclick="addProject()">
+            + Add Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="builder-section">
+        <div class="builder-section-header expanded" onclick="toggleSection(this)">
+          <span class="builder-section-title">Skills</span>
+          <svg class="builder-section-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+        <div class="builder-section-content expanded">
+          <div class="builder-skills-tabs">
+            <button class="builder-skills-tab active" onclick="switchSkillTab('technical')">
+              Technical <span id="techCount"></span>
+            </button>
+            <button class="builder-skills-tab" onclick="switchSkillTab('soft')">
+              Soft Skills <span id="softCount"></span>
+            </button>
+            <button class="builder-skills-tab" onclick="switchSkillTab('tools')">
+              Tools <span id="toolsCount"></span>
+            </button>
+          </div>
+
+          <div class="builder-skills-content active" id="technicalSkills">
+            <div class="builder-skills-input-wrapper">
+              <input type="text" class="kn-input" id="techSkillInput" placeholder="Type a skill and press Enter...">
+            </div>
+            <div class="builder-skills-tags" id="techSkillsContainer"></div>
+            <p class="builder-skills-count" id="techSkillsCount">0 skills</p>
+            <button class="kn-btn kn-btn-ghost kn-btn-sm kn-mt-2" onclick="suggestSkills('technical')">
+              ✨ Suggest Skills
+            </button>
+          </div>
+
+          <div class="builder-skills-content" id="softSkills">
+            <div class="builder-skills-input-wrapper">
+              <input type="text" class="kn-input" id="softSkillInput" placeholder="Type a skill and press Enter...">
+            </div>
+            <div class="builder-skills-tags" id="softSkillsContainer"></div>
+            <p class="builder-skills-count" id="softSkillsCount">0 skills</p>
+            <button class="kn-btn kn-btn-ghost kn-btn-sm kn-mt-2" onclick="suggestSkills('soft')">
+              ✨ Suggest Skills
+            </button>
+          </div>
+
+          <div class="builder-skills-content" id="toolsSkills">
+            <div class="builder-skills-input-wrapper">
+              <input type="text" class="kn-input" id="toolsSkillInput" placeholder="Type a skill and press Enter...">
+            </div>
+            <div class="builder-skills-tags" id="toolsSkillsContainer"></div>
+            <p class="builder-skills-count" id="toolsSkillsCount">0 skills</p>
+            <button class="kn-btn kn-btn-ghost kn-btn-sm kn-mt-2" onclick="suggestSkills('tools')">
+              ✨ Suggest Skills
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Preview -->
+    <div class="builder-preview-panel">
+      <!-- Template Picker -->
+      <div class="builder-template-picker">
+        <div class="builder-template-option active" data-template="classic" onclick="setTemplate('classic')">
+          <div class="builder-template-thumb classic"></div>
+          <span class="builder-template-name">Classic</span>
+        </div>
+        <div class="builder-template-option" data-template="modern" onclick="setTemplate('modern')">
+          <div class="builder-template-thumb modern"></div>
+          <span class="builder-template-name">Modern</span>
+        </div>
+        <div class="builder-template-option" data-template="minimal" onclick="setTemplate('minimal')">
+          <div class="builder-template-thumb minimal"></div>
+          <span class="builder-template-name">Minimal</span>
+        </div>
+      </div>
+
+      <!-- Color Picker -->
+      <div class="builder-color-picker">
+        <div class="builder-color-option active" data-color="teal" style="background: hsl(168, 60%, 40%);" onclick="setColorTheme('teal')"></div>
+        <div class="builder-color-option" data-color="navy" style="background: hsl(220, 60%, 35%);" onclick="setColorTheme('navy')"></div>
+        <div class="builder-color-option" data-color="burgundy" style="background: hsl(345, 60%, 35%);" onclick="setColorTheme('burgundy')"></div>
+        <div class="builder-color-option" data-color="forest" style="background: hsl(150, 50%, 30%);" onclick="setColorTheme('forest')"></div>
+        <div class="builder-color-option" data-color="charcoal" style="background: hsl(0, 0%, 25%);" onclick="setColorTheme('charcoal')"></div>
+      </div>
+
+      <!-- ATS Score Panel -->
+      <div class="builder-ats-panel">
+        <div class="builder-ats-header">
+          <span class="builder-ats-title">ATS Readiness Score</span>
+        </div>
+        <div class="builder-ats-score">
+          <div class="builder-ats-circle" id="atsScoreCircle" style="--score-color: var(--kn-gray-400); --score-deg: 0deg;">
+            <span id="atsScoreValue">0</span>
+          </div>
+          <div>
+            <div class="builder-ats-label" id="atsScoreLabel">Start building</div>
+          </div>
+        </div>
+        <div class="builder-ats-suggestions" id="atsSuggestions">
+          <div class="builder-ats-suggestions-title">Top 3 Improvements</div>
+          <div id="suggestionsList"></div>
+        </div>
+      </div>
+
+      <!-- Resume Preview -->
+      <div class="builder-resume-container" id="resumePreview">
+        <!-- Resume rendered here -->
+      </div>
+    </div>
+  </main>
+
+  <script src="js/resume-builder.js"></script>
+  <script src="js/resume-templates.js"></script>
+  <script>
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFormData();
+      renderExperience();
+      renderEducation();
+      renderProjects();
+      renderSkills();
+      updateATSScore();
+      renderResume();
+      setupSkillInputs();
+    });
+
+    // Toggle section
+    function toggleSection(header) {
+      header.classList.toggle('expanded');
+      header.nextElementSibling.classList.toggle('expanded');
+    }
+
+    // Load form data
+    function loadFormData() {
+      const data = ResumeBuilder.data;
+      
+      // Personal info
+      document.querySelectorAll('[data-resume-section="personalInfo"]').forEach(input => {
+        const field = input.dataset.resumeField;
+        input.value = data.personalInfo[field] || '';
+      });
+
+      // Summary
+      const summaryInput = document.querySelector('[data-resume-section="summary"]');
+      if (summaryInput) {
+        summaryInput.value = data.summary || '';
+        updateSummaryCount();
+      }
+
+      // Template
+      document.querySelectorAll('.builder-template-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.template === data.template);
+      });
+
+      // Color
+      document.querySelectorAll('.builder-color-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.color === data.colorTheme);
+      });
+    }
+
+    // Update summary word count
+    function updateSummaryCount() {
+      const summary = ResumeBuilder.data.summary || '';
+      const words = summary.trim().split(/\s+/).filter(w => w).length;
+      document.getElementById('summaryCount').textContent = `(${words} words)`;
+    }
+
+    document.querySelector('[data-resume-section="summary"]')?.addEventListener('input', updateSummaryCount);
+
+    // Experience functions
+    function renderExperience() {
+      const container = document.getElementById('experienceContainer');
+      const experiences = ResumeBuilder.data.experience;
+      
+      container.innerHTML = experiences.map((exp, idx) => `
+        <div class="builder-entry">
+          <div class="builder-entry-header">
+            <span class="builder-entry-title">${exp.company || 'New Position'}</span>
+            <button class="builder-entry-delete" onclick="removeExperience(${idx})">×</button>
+          </div>
+          <div class="builder-form-grid">
+            <div class="kn-form-group">
+              <label class="kn-label">Company</label>
+              <input type="text" class="kn-input" value="${exp.company}" onchange="updateExperience(${idx}, 'company', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Title</label>
+              <input type="text" class="kn-input" value="${exp.title}" onchange="updateExperience(${idx}, 'title', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Start Date</label>
+              <input type="text" class="kn-input" value="${exp.startDate}" placeholder="Jan 2020" onchange="updateExperience(${idx}, 'startDate', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">End Date</label>
+              <input type="text" class="kn-input" value="${exp.endDate}" placeholder="Present" onchange="updateExperience(${idx}, 'endDate', this.value)">
+            </div>
+          </div>
+          <div class="kn-mt-4">
+            <label class="kn-label">Achievements</label>
+            ${(exp.bullets || ['']).map((bullet, bidx) => `
+              <div class="builder-bullet">
+                <div class="builder-bullet-input-wrapper">
+                  <input type="text" class="kn-input" value="${bullet}" 
+                         onchange="updateBullet(${idx}, ${bidx}, this.value)"
+                         oninput="checkBulletGuidance(this, ${idx}, ${bidx})">
+                  <div class="builder-bullet-guidance" id="guidance-${idx}-${bidx}"></div>
+                </div>
+                <button class="builder-entry-delete" onclick="removeBullet(${idx}, ${bidx})">×</button>
+              </div>
+            `).join('')}
+            <button class="kn-btn kn-btn-ghost kn-btn-sm kn-mt-2" onclick="addBullet(${idx})">+ Add bullet</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addExperience() {
+      ResumeBuilder.addExperience();
+      renderExperience();
+      updateATSScore();
+      renderResume();
+    }
+
+    function removeExperience(idx) {
+      ResumeBuilder.removeExperience(idx);
+      renderExperience();
+      updateATSScore();
+      renderResume();
+    }
+
+    function updateExperience(idx, field, value) {
+      ResumeBuilder.data.experience[idx][field] = value;
+      ResumeBuilder.saveData();
+      renderResume();
+    }
+
+    function addBullet(expIdx) {
+      ResumeBuilder.addBullet(expIdx);
+      renderExperience();
+      renderResume();
+    }
+
+    function removeBullet(expIdx, bulletIdx) {
+      ResumeBuilder.removeBullet(expIdx, bulletIdx);
+      renderExperience();
+      updateATSScore();
+      renderResume();
+    }
+
+    function updateBullet(expIdx, bulletIdx, value) {
+      ResumeBuilder.data.experience[expIdx].bullets[bulletIdx] = value;
+      ResumeBuilder.saveData();
+      updateATSScore();
+      renderResume();
+    }
+
+    function checkBulletGuidance(input, expIdx, bulletIdx) {
+      const guidance = ResumeBuilder.checkBullet(input.value);
+      const el = document.getElementById(`guidance-${expIdx}-${bulletIdx}`);
+      if (!el) return;
+
+      let messages = [];
+      if (!guidance.verb) messages.push('Start with a strong action verb.');
+      if (!guidance.numbers) messages.push('Add measurable impact (numbers).');
+      
+      el.textContent = messages.join(' ');
+      el.style.display = messages.length ? 'block' : 'none';
+    }
+
+    // Education functions
+    function renderEducation() {
+      const container = document.getElementById('educationContainer');
+      const education = ResumeBuilder.data.education;
+      
+      container.innerHTML = education.map((edu, idx) => `
+        <div class="builder-entry">
+          <div class="builder-entry-header">
+            <span class="builder-entry-title">${edu.school || 'New Education'}</span>
+            <button class="builder-entry-delete" onclick="removeEducation(${idx})">×</button>
+          </div>
+          <div class="builder-form-grid">
+            <div class="kn-form-group full-width">
+              <label class="kn-label">School</label>
+              <input type="text" class="kn-input" value="${edu.school}" onchange="updateEducation(${idx}, 'school', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Degree</label>
+              <input type="text" class="kn-input" value="${edu.degree}" onchange="updateEducation(${idx}, 'degree', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Field of Study</label>
+              <input type="text" class="kn-input" value="${edu.field}" onchange="updateEducation(${idx}, 'field', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">Start Year</label>
+              <input type="text" class="kn-input" value="${edu.startDate}" onchange="updateEducation(${idx}, 'startDate', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">End Year</label>
+              <input type="text" class="kn-input" value="${edu.endDate}" onchange="updateEducation(${idx}, 'endDate', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">GPA (optional)</label>
+              <input type="text" class="kn-input" value="${edu.gpa}" onchange="updateEducation(${idx}, 'gpa', this.value)">
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addEducation() {
+      ResumeBuilder.addEducation();
+      renderEducation();
+      updateATSScore();
+      renderResume();
+    }
+
+    function removeEducation(idx) {
+      ResumeBuilder.removeEducation(idx);
+      renderEducation();
+      updateATSScore();
+      renderResume();
+    }
+
+    function updateEducation(idx, field, value) {
+      ResumeBuilder.data.education[idx][field] = value;
+      ResumeBuilder.saveData();
+      renderResume();
+    }
+
+    // Projects functions
+    function renderProjects() {
+      const container = document.getElementById('projectsContainer');
+      const projects = ResumeBuilder.data.projects;
+      
+      container.innerHTML = projects.map((proj, idx) => `
+        <div class="builder-entry">
+          <div class="builder-entry-header">
+            <span class="builder-entry-title">${proj.title || 'New Project'}</span>
+            <button class="builder-entry-delete" onclick="removeProject(${idx})">×</button>
+          </div>
+          <div class="kn-form-group full-width kn-mb-3">
+            <label class="kn-label">Project Title</label>
+            <input type="text" class="kn-input" value="${proj.title}" onchange="updateProject(${idx}, 'title', this.value)">
+          </div>
+          <div class="kn-form-group full-width kn-mb-3">
+            <label class="kn-label">Description <span class="kn-text-muted kn-text-sm">(${proj.description?.length || 0}/200)</span></label>
+            <textarea class="kn-textarea" rows="3" maxlength="200" onchange="updateProject(${idx}, 'description', this.value)">${proj.description}</textarea>
+          </div>
+          <div class="kn-form-group full-width kn-mb-3">
+            <label class="kn-label">Tech Stack (comma-separated)</label>
+            <input type="text" class="kn-input" value="${(proj.techStack || []).join(', ')}" 
+                   onchange="updateProjectTechStack(${idx}, this.value)">
+          </div>
+          <div class="builder-form-grid">
+            <div class="kn-form-group">
+              <label class="kn-label">Live URL (optional)</label>
+              <input type="url" class="kn-input" value="${proj.liveUrl}" onchange="updateProject(${idx}, 'liveUrl', this.value)">
+            </div>
+            <div class="kn-form-group">
+              <label class="kn-label">GitHub URL (optional)</label>
+              <input type="url" class="kn-input" value="${proj.githubUrl}" onchange="updateProject(${idx}, 'githubUrl', this.value)">
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addProject() {
+      ResumeBuilder.addProject();
+      renderProjects();
+      updateATSScore();
+      renderResume();
+    }
+
+    function removeProject(idx) {
+      ResumeBuilder.removeProject(idx);
+      renderProjects();
+      updateATSScore();
+      renderResume();
+    }
+
+    function updateProject(idx, field, value) {
+      ResumeBuilder.data.projects[idx][field] = value;
+      ResumeBuilder.saveData();
+      renderProjects();
+      renderResume();
+    }
+
+    function updateProjectTechStack(idx, value) {
+      const techStack = value.split(',').map(s => s.trim()).filter(s => s);
+      ResumeBuilder.data.projects[idx].techStack = techStack;
+      ResumeBuilder.saveData();
+      renderResume();
+    }
+
+    // Skills functions
+    function switchSkillTab(category) {
+      document.querySelectorAll('.builder-skills-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.builder-skills-content').forEach(content => content.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById(category + 'Skills').classList.add('active');
+    }
+
+    function renderSkills() {
+      const categories = ['technical', 'soft', 'tools'];
+      
+      categories.forEach(cat => {
+        const container = document.getElementById(cat + 'SkillsContainer');
+        const skills = ResumeBuilder.data.skills[cat];
+        const countEl = document.getElementById(cat + 'SkillsCount');
+        const tabCountEl = document.getElementById(cat === 'technical' ? 'techCount' : cat === 'soft' ? 'softCount' : 'toolsCount');
+        
+        container.innerHTML = skills.map(skill => `
+          <span class="builder-skill-tag">
+            ${skill}
+            <button class="builder-skill-tag-remove" onclick="removeSkill('${cat}', '${skill}')">×</button>
+          </span>
+        `).join('');
+        
+        const count = skills.length;
+        countEl.textContent = `${count} skill${count !== 1 ? 's' : ''}`;
+        if (tabCountEl) tabCountEl.textContent = `(${count})`;
+      });
+    }
+
+    function setupSkillInputs() {
+      const categories = [
+        { id: 'techSkillInput', cat: 'technical' },
+        { id: 'softSkillInput', cat: 'soft' },
+        { id: 'toolsSkillInput', cat: 'tools' }
+      ];
+
+      categories.forEach(({ id, cat }) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            const skill = input.value.trim();
+            if (skill) {
+              ResumeBuilder.addSkill(cat, skill);
+              input.value = '';
+              renderSkills();
+              updateATSScore();
+              renderResume();
+            }
+          }
+        });
+      });
+    }
+
+    function removeSkill(category, skill) {
+      ResumeBuilder.removeSkill(category, skill);
+      renderSkills();
+      updateATSScore();
+      renderResume();
+    }
+
+    const suggestedSkills = {
+      technical: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'GraphQL', 'Python', 'AWS'],
+      soft: ['Team Leadership', 'Problem Solving', 'Communication', 'Agile Methodologies'],
+      tools: ['Git', 'Docker', 'AWS', 'Kubernetes', 'Jenkins', 'Figma']
+    };
+
+    function suggestSkills(category) {
+      const btn = event.target;
+      btn.textContent = 'Loading...';
+      
+      setTimeout(() => {
+        suggestedSkills[category].forEach(skill => {
+          if (!ResumeBuilder.data.skills[category].includes(skill)) {
+            ResumeBuilder.addSkill(category, skill);
+          }
+        });
+        renderSkills();
+        updateATSScore();
+        renderResume();
+        btn.textContent = '✨ Suggest Skills';
+      }, 1000);
+    }
+
+    // Template functions
+    function setTemplate(template) {
+      ResumeBuilder.setTemplate(template);
+      document.querySelectorAll('.builder-template-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.template === template);
+      });
+      renderResume();
+    }
+
+    function setColorTheme(color) {
+      ResumeBuilder.setColorTheme(color);
+      document.querySelectorAll('.builder-color-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.color === color);
+      });
+      renderResume();
+    }
+
+    // ATS Score
+    function updateATSScore() {
+      const result = ResumeBuilder.calculateATSScore();
+      const circle = document.getElementById('atsScoreCircle');
+      const value = document.getElementById('atsScoreValue');
+      const label = document.getElementById('atsScoreLabel');
+      const suggestionsList = document.getElementById('suggestionsList');
+
+      value.textContent = result.total;
+      
+      // Color based on score
+      let color = 'var(--kn-error)';
+      let labelText = 'Needs Work';
+      if (result.total >= 71) {
+        color = 'var(--kn-success)';
+        labelText = 'Strong Resume';
+      } else if (result.total >= 41) {
+        color = 'var(--kn-warning)';
+        labelText = 'Getting There';
+      }
+
+      circle.style.setProperty('--score-color', color);
+      circle.style.setProperty('--score-deg', `${(result.total / 100) * 360}deg`);
+      label.textContent = labelText;
+      label.style.color = color;
+
+      // Suggestions
+      const suggestions = ResumeBuilder.getSuggestions();
+      suggestionsList.innerHTML = suggestions.map(s => `
+        <div class="builder-ats-suggestion">${s.message}</div>
+      `).join('') || '<div class="builder-ats-suggestion">Great job! Your resume is looking good.</div>';
+    }
+
+    // Render resume preview
+    function renderResume() {
+      const container = document.getElementById('resumePreview');
+      const data = ResumeBuilder.data;
+      
+      if (typeof ResumeTemplates !== 'undefined') {
+        container.innerHTML = ResumeTemplates.render(data.template, data);
+      }
+    }
+
+    // Listen for updates
+    document.addEventListener('resumeUpdated', () => {
+      updateATSScore();
+      renderResume();
+    });
+  </script>
+</body>
+</html>

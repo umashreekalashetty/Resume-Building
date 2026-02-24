@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 5: LLD - AI Resume Builder | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <header class="kn-topbar"></header>
+  <div class="kn-context-header"></div>
+
+  <main class="kn-main">
+    <div class="kn-workspace">
+      <div class="kn-workspace-main">
+        <div class="step-content">
+          <h1 class="step-title">Low Level Design</h1>
+          <p class="step-description">
+            Define component specifications, APIs, and implementation details.
+          </p>
+
+          <div class="step-instructions">
+            <h3>Component Specifications</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>FormSection Component</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto; font-size: var(--kn-text-xs);">interface FormSection {
+  id: string;
+  title: string;
+  collapsible: boolean;
+  fields: FormField[];
+}
+
+interface FormField {
+  name: string;
+  type: 'text' | 'textarea' | 'date' | 'select' | 'tags';
+  label: string;
+  required: boolean;
+  placeholder?: string;
+  validation?: ValidationRule[];
+}</pre>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>ResumeRenderer Component</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto; font-size: var(--kn-text-xs);">interface ResumeRenderer {
+  template: 'classic' | 'modern' | 'minimal';
+  colorTheme: ColorTheme;
+  data: ResumeData;
+  
+  render(): HTMLElement;
+  switchTemplate(template: string): void;
+  applyTheme(theme: ColorTheme): void;
+}</pre>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>ATSScorer Component</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto; font-size: var(--kn-text-xs);">interface ATSScorer {
+  calculateScore(data: ResumeData): ScoreResult;
+  getSuggestions(data: ResumeData): Suggestion[];
+}
+
+interface ScoreResult {
+  total: number; // 0-100
+  breakdown: ScoreBreakdown[];
+}
+
+interface Suggestion {
+  id: string;
+  message: string;
+  impact: 'high' | 'medium' | 'low';
+  action: string;
+}</pre>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>State Management</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>localStorage Schema</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto; font-size: var(--kn-text-xs);">// Key: resumeBuilderData
+{
+  "version": "1.0",
+  "lastUpdated": "2024-01-15T10:30:00Z",
+  "template": "classic",
+  "colorTheme": "teal",
+  "personalInfo": { ... },
+  "summary": "...",
+  "education": [ ... ],
+  "experience": [ ... ],
+  "projects": [ ... ],
+  "skills": { ... }
+}
+
+// Key: kodnest_rb_progress
+{
+  "currentStep": 5,
+  "completedSteps": [1, 2, 3, 4],
+  "artifacts": {
+    "1": "data:image/png;base64,...",
+    "2": "data:image/png;base64,..."
+  }
+}</pre>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>ATS Scoring Algorithm</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Scoring Rules (Deterministic)</h4>
+              <table style="width: 100%; border-collapse: collapse; font-size: var(--kn-text-sm);">
+                <thead>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-300);">
+                    <th style="text-align: left; padding: var(--kn-space-2);">Criteria</th>
+                    <th style="text-align: left; padding: var(--kn-space-2);">Points</th>
+                    <th style="text-align: left; padding: var(--kn-space-2);">Condition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Name</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If provided</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Email</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If provided</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Summary</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If > 50 chars</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Experience</td>
+                    <td style="padding: var(--kn-space-2);">+15</td>
+                    <td style="padding: var(--kn-space-2);">If ≥1 entry with bullets</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Education</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If ≥1 entry</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Skills</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If ≥5 skills total</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Projects</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If ≥1 project</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">Phone</td>
+                    <td style="padding: var(--kn-space-2);">+5</td>
+                    <td style="padding: var(--kn-space-2);">If provided</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">LinkedIn</td>
+                    <td style="padding: var(--kn-space-2);">+5</td>
+                    <td style="padding: var(--kn-space-2);">If provided</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-2);">GitHub</td>
+                    <td style="padding: var(--kn-space-2);">+5</td>
+                    <td style="padding: var(--kn-space-2);">If provided</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: var(--kn-space-2);">Action Verbs</td>
+                    <td style="padding: var(--kn-space-2);">+10</td>
+                    <td style="padding: var(--kn-space-2);">If summary has verbs</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="kn-text-sm kn-text-muted kn-mt-4"><strong>Max Score:</strong> 100 points</p>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Your Task</h3>
+            <ol>
+              <li>Document all component interfaces</li>
+              <li>Define complete state management</li>
+              <li>Write pseudocode for complex algorithms</li>
+              <li>Create error handling strategy</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kn-workspace-panel">
+        <div class="build-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="proof-footer"></footer>
+  <script src="../js/build-system.js"></script>
+</body>
+</html>

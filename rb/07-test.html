@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 7: Test - AI Resume Builder | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <header class="kn-topbar"></header>
+  <div class="kn-context-header"></div>
+
+  <main class="kn-main">
+    <div class="kn-workspace">
+      <div class="kn-workspace-main">
+        <div class="step-content">
+          <h1 class="step-title">Testing Phase</h1>
+          <p class="step-description">
+            Verify all features work correctly and the application is ready for deployment.
+          </p>
+
+          <div class="step-instructions">
+            <h3>Test Checklist (10 Items)</h3>
+
+            <div class="kn-card kn-mb-6">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="border-bottom: 2px solid var(--kn-gray-300);">
+                    <th style="text-align: left; padding: var(--kn-space-3);">#</th>
+                    <th style="text-align: left; padding: var(--kn-space-3);">Test Case</th>
+                    <th style="text-align: left; padding: var(--kn-space-3);">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">1</td>
+                    <td style="padding: var(--kn-space-3);">All form sections save to localStorage</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">2</td>
+                    <td style="padding: var(--kn-space-3);">Live preview updates in real-time</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">3</td>
+                    <td style="padding: var(--kn-space-3);">Template switching preserves data</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">4</td>
+                    <td style="padding: var(--kn-space-3);">Color theme persists after refresh</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">5</td>
+                    <td style="padding: var(--kn-space-3);">ATS score calculates correctly</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">6</td>
+                    <td style="padding: var(--kn-space-3);">Score updates live on edit</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">7</td>
+                    <td style="padding: var(--kn-space-3);">Export buttons work (copy/download)</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">8</td>
+                    <td style="padding: var(--kn-space-3);">Empty states handled gracefully</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--kn-gray-200);">
+                    <td style="padding: var(--kn-space-3);">9</td>
+                    <td style="padding: var(--kn-space-3);">Mobile responsive layout works</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: var(--kn-space-3);">10</td>
+                    <td style="padding: var(--kn-space-3);">No console errors on any page</td>
+                    <td style="padding: var(--kn-space-3);"><input type="checkbox"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Manual Test Scenarios</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Scenario 1: First Time User</h4>
+              <ol>
+                <li>Clear localStorage</li>
+                <li>Visit home page</li>
+                <li>Click "Start Building"</li>
+                <li>Fill in minimal info (name + email)</li>
+                <li>Verify preview updates</li>
+                <li>Refresh page - verify data persists</li>
+              </ol>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Scenario 2: Template Switching</h4>
+              <ol>
+                <li>Load sample data</li>
+                <li>Switch to Modern template</li>
+                <li>Verify layout changes</li>
+                <li>Switch to Minimal template</li>
+                <li>Verify data intact</li>
+                <li>Switch back to Classic</li>
+              </ol>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Scenario 3: Export Flow</h4>
+              <ol>
+                <li>Create complete resume</li>
+                <li>Go to Preview page</li>
+                <li>Click "Print / Save as PDF"</li>
+                <li>Verify print styling</li>
+                <li>Click "Copy Resume as Text"</li>
+                <li>Verify clipboard content</li>
+              </ol>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Browser Testing</h3>
+            <ul>
+              <li>Chrome/Edge (Chromium)</li>
+              <li>Firefox</li>
+              <li>Safari (if available)</li>
+              <li>Mobile Chrome (responsive mode)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kn-workspace-panel">
+        <div class="build-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="proof-footer"></footer>
+  <script src="../js/build-system.js"></script>
+</body>
+</html>

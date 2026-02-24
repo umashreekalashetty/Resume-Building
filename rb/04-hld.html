@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 4: HLD - AI Resume Builder | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <header class="kn-topbar"></header>
+  <div class="kn-context-header"></div>
+
+  <main class="kn-main">
+    <div class="kn-workspace">
+      <div class="kn-workspace-main">
+        <div class="step-content">
+          <h1 class="step-title">High Level Design</h1>
+          <p class="step-description">
+            Design the user flows, screen layouts, and data models at a high level.
+          </p>
+
+          <div class="step-instructions">
+            <h3>User Flows</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Primary Flow: Build Resume</h4>
+              <ol>
+                <li>User lands on Home page</li>
+                <li>Clicks "Start Building" → Builder page</li>
+                <li>Fills Personal Info, Summary, Experience, etc.</li>
+                <li>Sees live preview updating</li>
+                <li>Checks ATS score and suggestions</li>
+                <li>Switches templates if desired</li>
+                <li>Goes to Preview page</li>
+                <li>Exports as PDF or copies text</li>
+              </ol>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Secondary Flow: Load Sample Data</h4>
+              <ol>
+                <li>User clicks "Load Sample Data"</li>
+                <li>Form populates with example resume</li>
+                <li>User can edit and customize</li>
+              </ol>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Screen Layouts</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Builder Page Layout</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); font-size: var(--kn-text-xs);">
+┌─────────────────────────────────────────────────────────────┐
+│  Builder    Preview    Proof                           Export│
+├──────────────────────────┬──────────────────────────────────┤
+│                          │                                  │
+│  ┌────────────────────┐  │  ┌────────────────────────────┐  │
+│  │ Personal Info      │  │  │                            │  │
+│  │ [Name    ]         │  │  │      RESUME PREVIEW        │  │
+│  │ [Email   ]         │  │  │                            │  │
+│  └────────────────────┘  │  │     (A4 Paper Size)        │  │
+│                          │  │                            │  │
+│  ┌────────────────────┐  │  │  Name: John Doe            │  │
+│  │ Summary            │  │  │  Email: john@example.com   │  │
+│  │ [                ] │  │  │                            │  │
+│  │ [                ] │  │  │  SUMMARY                   │  │
+│  └────────────────────┘  │  │  Experienced developer...  │  │
+│                          │  │                            │  │
+│  ┌────────────────────┐  │  │  EXPERIENCE                │  │
+│  │ Experience [+Add]  │  │  │  • Company A               │  │
+│  │ ┌────────────────┐ │  │  │  • Company B               │  │
+│  │ │ Company        │ │  │  │                            │  │
+│  │ │ [           ]  │ │  │  └────────────────────────────┘  │
+│  │ └────────────────┘ │  │                                  │
+│  └────────────────────┘  │                                  │
+│                          │                                  │
+└──────────────────────────┴──────────────────────────────────┘
+              </pre>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Data Models</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Resume Data Schema</h4>
+              <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto; font-size: var(--kn-text-xs);">{
+  "template": "classic" | "modern" | "minimal",
+  "colorTheme": "teal" | "navy" | "burgundy" | "forest" | "charcoal",
+  "personalInfo": {
+    "name": string,
+    "email": string,
+    "phone": string,
+    "location": string,
+    "linkedin": string,
+    "github": string
+  },
+  "summary": string,
+  "education": [{
+    "school": string,
+    "degree": string,
+    "field": string,
+    "startDate": string,
+    "endDate": string,
+    "gpa": string
+  }],
+  "experience": [{
+    "company": string,
+    "title": string,
+    "startDate": string,
+    "endDate": string,
+    "bullets": [string]
+  }],
+  "projects": [{
+    "title": string,
+    "description": string,
+    "techStack": [string],
+    "liveUrl": string,
+    "githubUrl": string
+  }],
+  "skills": {
+    "technical": [string],
+    "soft": [string],
+    "tools": [string]
+  }
+}</pre>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Your Task</h3>
+            <ol>
+              <li>Map all user flows (primary and edge cases)</li>
+              <li>Create wireframes for all screens</li>
+              <li>Define complete data models</li>
+              <li>Document state transitions</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kn-workspace-panel">
+        <div class="build-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="proof-footer"></footer>
+  <script src="../js/build-system.js"></script>
+</body>
+</html>

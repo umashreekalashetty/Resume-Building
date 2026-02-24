@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proof - AI Resume Builder</title>
+  <link rel="stylesheet" href="css/kodnest-design-system.css">
+  <style>
+    /* Proof Page Styles */
+    .proof-body {
+      background: var(--kn-gray-100);
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    .proof-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: var(--kn-white);
+      border-bottom: 1px solid var(--kn-gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--kn-space-6);
+      z-index: 100;
+    }
+
+    .proof-nav-logo {
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+      text-decoration: none;
+    }
+
+    .proof-nav-links {
+      display: flex;
+      gap: var(--kn-space-1);
+    }
+
+    .proof-nav-link {
+      padding: var(--kn-space-2) var(--kn-space-4);
+      font-size: var(--kn-text-sm);
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-600);
+      text-decoration: none;
+      border-radius: var(--kn-radius-md);
+      transition: all var(--kn-transition-fast);
+    }
+
+    .proof-nav-link:hover,
+    .proof-nav-link.active {
+      color: var(--kn-black);
+      background: var(--kn-gray-100);
+    }
+
+    /* Main Content */
+    .proof-main {
+      padding-top: 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px var(--kn-space-6) var(--kn-space-10);
+    }
+
+    .proof-header {
+      text-align: center;
+      margin-bottom: var(--kn-space-10);
+    }
+
+    .proof-header h1 {
+      font-size: var(--kn-text-3xl);
+      font-weight: var(--kn-font-bold);
+      margin-bottom: var(--kn-space-2);
+    }
+
+    .proof-header p {
+      color: var(--kn-gray-600);
+    }
+
+    /* Stats Grid */
+    .proof-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--kn-space-4);
+      margin-bottom: var(--kn-space-8);
+    }
+
+    .proof-stat-card {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-lg);
+      padding: var(--kn-space-5);
+      text-align: center;
+    }
+
+    .proof-stat-value {
+      font-size: var(--kn-text-3xl);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+      margin-bottom: var(--kn-space-1);
+    }
+
+    .proof-stat-label {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-600);
+    }
+
+    /* Data Preview */
+    .proof-data-section {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-lg);
+      padding: var(--kn-space-6);
+      margin-bottom: var(--kn-space-6);
+    }
+
+    .proof-data-title {
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-semibold);
+      margin-bottom: var(--kn-space-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .proof-data-content {
+      font-family: var(--kn-font-mono);
+      font-size: var(--kn-text-xs);
+      background: var(--kn-gray-100);
+      padding: var(--kn-space-4);
+      border-radius: var(--kn-radius-md);
+      overflow-x: auto;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    /* Actions */
+    .proof-actions {
+      display: flex;
+      gap: var(--kn-space-3);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Empty State */
+    .proof-empty {
+      text-align: center;
+      padding: var(--kn-space-10);
+      color: var(--kn-gray-500);
+    }
+
+    .proof-empty-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto var(--kn-space-4);
+      color: var(--kn-gray-300);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .proof-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="proof-body">
+  <!-- Navigation -->
+  <nav class="proof-nav">
+    <a href="index.html" class="proof-nav-logo">AI Resume Builder</a>
+    <div class="proof-nav-links">
+      <a href="builder.html" class="proof-nav-link">Builder</a>
+      <a href="preview.html" class="proof-nav-link">Preview</a>
+      <a href="proof.html" class="proof-nav-link active">Proof</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="proof-main">
+    <div class="proof-header">
+      <h1>Resume Data</h1>
+      <p>Preview and verify your saved resume information</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="proof-stats">
+      <div class="proof-stat-card">
+        <div class="proof-stat-value" id="statSections">0</div>
+        <div class="proof-stat-label">Sections Filled</div>
+      </div>
+      <div class="proof-stat-card">
+        <div class="proof-stat-value" id="statATS">0</div>
+        <div class="proof-stat-label">ATS Score</div>
+      </div>
+      <div class="proof-stat-card">
+        <div class="proof-stat-value" id="statWords">0</div>
+        <div class="proof-stat-label">Total Words</div>
+      </div>
+    </div>
+
+    <!-- Data Preview -->
+    <div class="proof-data-section">
+      <div class="proof-data-title">
+        <span>Saved Resume Data (JSON)</span>
+        <button class="kn-btn kn-btn-secondary kn-btn-sm" onclick="copyData()">Copy JSON</button>
+      </div>
+      <pre class="proof-data-content" id="dataPreview"></pre>
+    </div>
+
+    <!-- Actions -->
+    <div class="proof-actions">
+      <a href="builder.html" class="kn-btn kn-btn-primary">Edit Resume</a>
+      <a href="preview.html" class="kn-btn kn-btn-secondary">View Preview</a>
+      <button class="kn-btn kn-btn-ghost" onclick="clearData()">Clear All Data</button>
+    </div>
+  </main>
+
+  <script src="js/resume-builder.js"></script>
+  <script>
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderData();
+      updateStats();
+    });
+
+    // Render data preview
+    function renderData() {
+      const data = ResumeBuilder.data;
+      const preview = document.getElementById('dataPreview');
+      
+      // Create a clean copy for display
+      const displayData = {
+        ...data,
+        personalInfo: {
+          ...data.personalInfo,
+          // Mask sensitive info slightly
+          email: data.personalInfo.email ? '***@***.com' : '',
+          phone: data.personalInfo.phone ? '***-***-****' : ''
+        }
+      };
+      
+      preview.textContent = JSON.stringify(displayData, null, 2);
+    }
+
+    // Update stats
+    function updateStats() {
+      const data = ResumeBuilder.data;
+      
+      // Count filled sections
+      let sections = 0;
+      if (data.personalInfo.name) sections++;
+      if (data.summary?.trim()) sections++;
+      if (data.experience.length) sections++;
+      if (data.education.length) sections++;
+      if (data.projects.length) sections++;
+      if (Object.values(data.skills).some(arr => arr.length)) sections++;
+      
+      document.getElementById('statSections').textContent = sections;
+      
+      // ATS Score
+      const atsResult = ResumeBuilder.calculateATSScore();
+      document.getElementById('statATS').textContent = atsResult.total;
+      
+      // Word count
+      let words = 0;
+      words += data.summary?.trim().split(/\s+/).filter(w => w).length || 0;
+      data.experience.forEach(exp => {
+        words += exp.bullets?.reduce((sum, b) => sum + (b?.trim().split(/\s+/).filter(w => w).length || 0), 0) || 0;
+      });
+      data.projects.forEach(proj => {
+        words += proj.description?.trim().split(/\s+/).filter(w => w).length || 0;
+      });
+      
+      document.getElementById('statWords').textContent = words;
+    }
+
+    // Copy data
+    function copyData() {
+      const data = JSON.stringify(ResumeBuilder.data, null, 2);
+      navigator.clipboard.writeText(data).then(() => {
+        showToast('Data copied to clipboard!');
+      });
+    }
+
+    // Clear data
+    function clearData() {
+      ResumeBuilder.clearData();
+    }
+
+    // Show toast
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.style.cssText = `
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--kn-black);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        z-index: 1000;
+        animation: slideUp 0.3s ease;
+      `;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 3: Architecture - AI Resume Builder | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <header class="kn-topbar"></header>
+  <div class="kn-context-header"></div>
+
+  <main class="kn-main">
+    <div class="kn-workspace">
+      <div class="kn-workspace-main">
+        <div class="step-content">
+          <h1 class="step-title">System Architecture</h1>
+          <p class="step-description">
+            Design the high-level technical architecture for the AI Resume Builder.
+          </p>
+
+          <div class="step-instructions">
+            <h3>Architecture Decisions</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Frontend</h4>
+              <ul>
+                <li><strong>Framework:</strong> Vanilla HTML/CSS/JS (no build step needed)</li>
+                <li><strong>Styling:</strong> CSS Variables for theming</li>
+                <li><strong>State:</strong> localStorage for persistence</li>
+                <li><strong>Routing:</strong> Static HTML files</li>
+              </ul>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Data Layer</h4>
+              <ul>
+                <li><strong>Storage:</strong> Browser localStorage</li>
+                <li><strong>Schema:</strong> JSON structure for resume data</li>
+                <li><strong>Backup:</strong> Export/Import JSON functionality</li>
+              </ul>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Key Modules</h4>
+              <ul>
+                <li><strong>Form Engine:</strong> Dynamic form generation and validation</li>
+                <li><strong>Preview Renderer:</strong> Template-based resume rendering</li>
+                <li><strong>ATS Scorer:</strong> Deterministic scoring algorithm</li>
+                <li><strong>Export Engine:</strong> PDF and text generation</li>
+              </ul>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>System Diagram</h3>
+            <pre style="background: var(--kn-gray-100); padding: var(--kn-space-4); border-radius: var(--kn-radius-md); overflow-x: auto;">
+┌─────────────────────────────────────────────────────────────┐
+│                      User Interface                          │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
+│  │  Home    │  │ Builder  │  │ Preview  │  │  Proof   │   │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘   │
+└───────┼─────────────┼─────────────┼─────────────┼─────────┘
+        │             │             │             │
+        └─────────────┴──────┬──────┴─────────────┘
+                             │
+              ┌──────────────┴──────────────┐
+              │      State Management        │
+              │      (localStorage)          │
+              └──────────────┬──────────────┘
+                             │
+        ┌────────────────────┼────────────────────┐
+        │                    │                    │
+   ┌────┴────┐         ┌────┴────┐         ┌────┴────┐
+   │ Resume  │         │  Build  │         │ Export  │
+   │  Data   │         │ Progress│         │  Data   │
+   └─────────┘         └─────────┘         └─────────┘
+            </pre>
+
+            <div class="kn-divider"></div>
+
+            <h3>Your Task</h3>
+            <ol>
+              <li>Document your technology choices with justification</li>
+              <li>Create a system architecture diagram</li>
+              <li>Define data models and relationships</li>
+              <li>Identify potential technical risks</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kn-workspace-panel">
+        <div class="build-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="proof-footer"></footer>
+  <script src="../js/build-system.js"></script>
+</body>
+</html>

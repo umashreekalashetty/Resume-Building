@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KodNest Premium Build System</title>
+  <link rel="stylesheet" href="css/kodnest-design-system.css">
+  <style>
+    body {
+      background: var(--kn-gray-100);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--kn-space-6);
+    }
+
+    .entry-container {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .entry-logo {
+      font-size: var(--kn-text-3xl);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+      margin-bottom: var(--kn-space-2);
+    }
+
+    .entry-subtitle {
+      font-size: var(--kn-text-lg);
+      color: var(--kn-gray-600);
+      margin-bottom: var(--kn-space-8);
+    }
+
+    .entry-projects {
+      display: flex;
+      flex-direction: column;
+      gap: var(--kn-space-4);
+    }
+
+    .entry-project {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-lg);
+      padding: var(--kn-space-6);
+      text-decoration: none;
+      transition: all var(--kn-transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--kn-space-4);
+    }
+
+    .entry-project:hover {
+      border-color: var(--kn-accent-teal);
+      box-shadow: var(--kn-shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .entry-project-number {
+      width: 48px;
+      height: 48px;
+      background: var(--kn-black);
+      color: var(--kn-white);
+      border-radius: var(--kn-radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--kn-text-xl);
+      font-weight: var(--kn-font-bold);
+      flex-shrink: 0;
+    }
+
+    .entry-project-info {
+      text-align: left;
+      flex: 1;
+    }
+
+    .entry-project-name {
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-semibold);
+      color: var(--kn-black);
+      margin-bottom: var(--kn-space-1);
+    }
+
+    .entry-project-desc {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-600);
+    }
+
+    .entry-project-arrow {
+      color: var(--kn-gray-400);
+    }
+
+    .entry-project:hover .entry-project-arrow {
+      color: var(--kn-accent-teal);
+    }
+
+    .entry-footer {
+      margin-top: var(--kn-space-8);
+      padding-top: var(--kn-space-6);
+      border-top: 1px solid var(--kn-gray-200);
+    }
+
+    .entry-footer-text {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-500);
+    }
+  </style>
+</head>
+<body>
+  <div class="entry-container">
+    <h1 class="entry-logo">KodNest</h1>
+    <p class="entry-subtitle">Premium Build System</p>
+
+    <div class="entry-projects">
+      <a href="rb/01-problem.html" class="entry-project">
+        <div class="entry-project-number">3</div>
+        <div class="entry-project-info">
+          <div class="entry-project-name">AI Resume Builder</div>
+          <div class="entry-project-desc">Build Track — 8 Steps</div>
+        </div>
+        <svg class="entry-project-arrow" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <a href="index.html" class="entry-project">
+        <div class="entry-project-number" style="background: var(--kn-gray-200); color: var(--kn-gray-600);">A</div>
+        <div class="entry-project-info">
+          <div class="entry-project-name">Resume Builder App</div>
+          <div class="entry-project-desc">The actual application</div>
+        </div>
+        <svg class="entry-project-arrow" width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="entry-footer">
+      <p class="entry-footer-text">Select a project to begin building</p>
+    </div>
+  </div>
+</body>
+</html>

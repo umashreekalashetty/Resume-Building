@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Builder - Build a Resume That Gets Read</title>
+  <link rel="stylesheet" href="css/kodnest-design-system.css">
+  <style>
+    /* Home Page Specific Styles */
+    .home-body {
+      background: linear-gradient(135deg, var(--kn-gray-100) 0%, var(--kn-white) 100%);
+      min-height: 100vh;
+    }
+
+    .home-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: var(--kn-white);
+      border-bottom: 1px solid var(--kn-gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--kn-space-8);
+      z-index: 100;
+    }
+
+    .home-nav-logo {
+      font-size: var(--kn-text-xl);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+    }
+
+    .home-nav-links {
+      display: flex;
+      gap: var(--kn-space-6);
+    }
+
+    .home-nav-link {
+      font-size: var(--kn-text-sm);
+      font-weight: var(--kn-font-medium);
+      color: var(--kn-gray-600);
+      text-decoration: none;
+      transition: color var(--kn-transition-fast);
+    }
+
+    .home-nav-link:hover {
+      color: var(--kn-black);
+    }
+
+    .home-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--kn-space-8);
+      padding-top: 100px;
+    }
+
+    .home-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--kn-space-2);
+      padding: var(--kn-space-2) var(--kn-space-4);
+      background: var(--kn-gray-100);
+      border-radius: var(--kn-radius-full);
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-600);
+      margin-bottom: var(--kn-space-6);
+    }
+
+    .home-hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--kn-success);
+      border-radius: var(--kn-radius-full);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .home-hero-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: var(--kn-font-bold);
+      color: var(--kn-black);
+      line-height: var(--kn-leading-tight);
+      margin-bottom: var(--kn-space-4);
+      max-width: 800px;
+    }
+
+    .home-hero-subtitle {
+      font-size: var(--kn-text-xl);
+      color: var(--kn-gray-600);
+      max-width: 600px;
+      margin-bottom: var(--kn-space-8);
+      line-height: var(--kn-leading-relaxed);
+    }
+
+    .home-hero-cta {
+      display: flex;
+      gap: var(--kn-space-4);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .home-hero-btn {
+      padding: var(--kn-space-4) var(--kn-space-8);
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-semibold);
+      border-radius: var(--kn-radius-lg);
+      text-decoration: none;
+      transition: all var(--kn-transition-fast);
+    }
+
+    .home-hero-btn-primary {
+      background: var(--kn-black);
+      color: var(--kn-white);
+    }
+
+    .home-hero-btn-primary:hover {
+      background: var(--kn-gray-800);
+      transform: translateY(-2px);
+    }
+
+    .home-hero-btn-secondary {
+      background: var(--kn-white);
+      color: var(--kn-gray-900);
+      border: 1px solid var(--kn-gray-300);
+    }
+
+    .home-hero-btn-secondary:hover {
+      background: var(--kn-gray-100);
+      border-color: var(--kn-gray-400);
+    }
+
+    .home-features {
+      padding: var(--kn-space-20) var(--kn-space-8);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .home-features-title {
+      text-align: center;
+      font-size: var(--kn-text-3xl);
+      font-weight: var(--kn-font-bold);
+      margin-bottom: var(--kn-space-12);
+    }
+
+    .home-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--kn-space-6);
+    }
+
+    .home-feature-card {
+      background: var(--kn-white);
+      border: 1px solid var(--kn-gray-200);
+      border-radius: var(--kn-radius-xl);
+      padding: var(--kn-space-6);
+      transition: all var(--kn-transition-fast);
+    }
+
+    .home-feature-card:hover {
+      border-color: var(--kn-gray-300);
+      box-shadow: var(--kn-shadow-lg);
+    }
+
+    .home-feature-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--kn-gray-100);
+      border-radius: var(--kn-radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--kn-space-4);
+    }
+
+    .home-feature-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--kn-gray-700);
+    }
+
+    .home-feature-title {
+      font-size: var(--kn-text-lg);
+      font-weight: var(--kn-font-semibold);
+      margin-bottom: var(--kn-space-2);
+    }
+
+    .home-feature-desc {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-600);
+      line-height: var(--kn-leading-relaxed);
+    }
+
+    .home-footer {
+      padding: var(--kn-space-8);
+      text-align: center;
+      border-top: 1px solid var(--kn-gray-200);
+    }
+
+    .home-footer-text {
+      font-size: var(--kn-text-sm);
+      color: var(--kn-gray-500);
+    }
+
+    @media (max-width: 640px) {
+      .home-nav {
+        padding: 0 var(--kn-space-4);
+      }
+
+      .home-nav-links {
+        display: none;
+      }
+
+      .home-hero {
+        padding: var(--kn-space-4);
+        padding-top: 90px;
+      }
+    }
+  </style>
+</head>
+<body class="home-body">
+  <!-- Navigation -->
+  <nav class="home-nav">
+    <div class="home-nav-logo">AI Resume Builder</div>
+    <div class="home-nav-links">
+      <a href="builder.html" class="home-nav-link">Builder</a>
+      <a href="preview.html" class="home-nav-link">Preview</a>
+      <a href="proof.html" class="home-nav-link">Proof</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="home-hero">
+    <div class="home-hero-badge">
+      <span class="home-hero-badge-dot"></span>
+      Project 3 — KodNest Premium Build
+    </div>
+    <h1 class="home-hero-title">Build a Resume That Gets Read.</h1>
+    <p class="home-hero-subtitle">
+      Create an ATS-optimized resume with real-time feedback, professional templates, 
+      and actionable suggestions to land your dream job.
+    </p>
+    <div class="home-hero-cta">
+      <a href="builder.html" class="home-hero-btn home-hero-btn-primary">Start Building</a>
+      <a href="preview.html" class="home-hero-btn home-hero-btn-secondary">See Preview</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="home-features">
+    <h2 class="home-features-title">Everything you need to stand out</h2>
+    <div class="home-features-grid">
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">ATS Score</h3>
+        <p class="home-feature-desc">Get a real-time ATS readiness score with specific feedback on how to improve your chances.</p>
+      </div>
+
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">3 Templates</h3>
+        <p class="home-feature-desc">Choose from Classic, Modern, and Minimal templates. Switch anytime without losing data.</p>
+      </div>
+
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">Smart Guidance</h3>
+        <p class="home-feature-desc">Get inline suggestions for bullet points, including action verbs and measurable impact.</p>
+      </div>
+
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">Easy Export</h3>
+        <p class="home-feature-desc">Export as PDF or copy as plain text. Your data stays in your browser, always private.</p>
+      </div>
+
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">Organized Skills</h3>
+        <p class="home-feature-desc">Categorize skills into Technical, Soft Skills, and Tools for a cleaner presentation.</p>
+      </div>
+
+      <div class="home-feature-card">
+        <div class="home-feature-icon">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+        </div>
+        <h3 class="home-feature-title">Auto-Save</h3>
+        <p class="home-feature-desc">Your work is automatically saved to your browser. Close and come back anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="home-footer">
+    <p class="home-footer-text">Part of KodNest Premium Build System — Project 3</p>
+  </footer>
+</body>
+</html>

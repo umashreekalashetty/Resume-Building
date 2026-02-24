@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step 8: Ship - AI Resume Builder | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <header class="kn-topbar"></header>
+  <div class="kn-context-header"></div>
+
+  <main class="kn-main">
+    <div class="kn-workspace">
+      <div class="kn-workspace-main">
+        <div class="step-content">
+          <h1 class="step-title">Ship Phase</h1>
+          <p class="step-description">
+            Final preparations before deployment. Complete the deployment checklist.
+          </p>
+
+          <div class="step-instructions">
+            <h3>Pre-Deployment Checklist</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Code Quality</h4>
+              <ul style="list-style: none; padding: 0;">
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> No console.log statements in production
+                </li>
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> All images optimized
+                </li>
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> CSS is minified (optional)
+                </li>
+                <li style="padding: var(--kn-space-2) 0;">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> No broken links
+                </li>
+              </ul>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Content Review</h4>
+              <ul style="list-style: none; padding: 0;">
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> All placeholder text removed
+                </li>
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> Sample data is realistic
+                </li>
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> Instructions are clear
+                </li>
+                <li style="padding: var(--kn-space-2) 0;">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> Error messages are helpful
+                </li>
+              </ul>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Performance</h4>
+              <ul style="list-style: none; padding: 0;">
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> Page load time < 3 seconds
+                </li>
+                <li style="padding: var(--kn-space-2) 0; border-bottom: 1px solid var(--kn-gray-100);">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> No render-blocking resources
+                </li>
+                <li style="padding: var(--kn-space-2) 0;">
+                  <input type="checkbox" style="margin-right: var(--kn-space-2);"> Smooth animations (60fps)
+                </li>
+              </ul>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Deployment Options</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Option 1: Static Hosting (Recommended)</h4>
+              <ul>
+                <li>Netlify - Drag and drop deployment</li>
+                <li>Vercel - Git integration</li>
+                <li>GitHub Pages - Free, integrated with repo</li>
+                <li>Cloudflare Pages - Fast CDN</li>
+              </ul>
+            </div>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Option 2: Lovable Deploy</h4>
+              <ul>
+                <li>Import your project to Lovable</li>
+                <li>One-click deployment</li>
+                <li>Automatic HTTPS</li>
+                <li>Custom domain support</li>
+              </ul>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Post-Deployment</h3>
+
+            <div class="kn-card kn-mb-6">
+              <h4>Verification Steps</h4>
+              <ol>
+                <li>Visit deployed URL</li>
+                <li>Test all navigation links</li>
+                <li>Verify localStorage works (data persists)</li>
+                <li>Test export functionality</li>
+                <li>Check mobile responsiveness on real device</li>
+                <li>Verify no console errors</li>
+              </ol>
+            </div>
+
+            <div class="kn-divider"></div>
+
+            <h3>Documentation</h3>
+            <p>Prepare the following for submission:</p>
+            <ul>
+              <li>Live application URL</li>
+              <li>GitHub repository link (if applicable)</li>
+              <li>Brief feature summary (3-5 bullet points)</li>
+              <li>Screenshots of key features</li>
+            </ul>
+
+            <div class="kn-mt-6">
+              <a href="proof.html" class="kn-btn kn-btn-primary kn-btn-lg">Go to Proof & Submission</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="kn-workspace-panel">
+        <div class="build-panel"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="proof-footer"></footer>
+  <script src="../js/build-system.js"></script>
+</body>
+</html>

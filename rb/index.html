@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Builder - Build Track | KodNest</title>
+  <link rel="stylesheet" href="../css/kodnest-design-system.css">
+  <link rel="stylesheet" href="../css/build-system.css">
+</head>
+<body>
+  <script>
+    // Redirect to first step or current step
+    const progress = JSON.parse(localStorage.getItem('kodnest_rb_progress') || '{"currentStep":1}');
+    const targetStep = progress.currentStep || 1;
+    const stepFile = targetStep.toString().padStart(2, '0');
+    const stepNames = ['problem', 'market', 'architecture', 'hld', 'lld', 'build', 'test', 'ship'];
+    window.location.href = `${stepFile}-${stepNames[targetStep - 1]}.html`;
+  </script>
+</body>
+</html>
